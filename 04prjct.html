@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Mono&family=Slabo+27px&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #151619;
+            --bg-header: #2B2D31;
+            --bg-bar: #1D1F22;
+            --accent: #E46643;
+            --text-gray: #7C8187;
+            --text-main: #C1C4CB;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+        }
+
+        header {
+            height: 72px;
+            background: var(--bg-header);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .header-left { display: flex; align-items: center; }
+        .menu-btn { color: var(--white); font-size: 20px; margin-right: 24px; cursor: pointer; }
+        .logo {
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--white);
+            border-right: 1px solid #5A6069;
+            padding-right: 24px;
+            margin-right: 24px;
+            font-size: 14px;
+        }
+        .file-info { display: flex; align-items: center; gap: 16px; }
+        .file-details span { color: var(--text-gray); font-size: 13px; display: block; }
+        .file-details strong { color: var(--white); font-weight: 400; font-size: 15px; }
+
+        .header-right { display: flex; align-items: center; gap: 24px; }
+        .delete-icon { color: var(--text-gray); cursor: pointer; font-size: 18px; }
+        .save-btn {
+            background: var(--accent);
+            border: none;
+            color: var(--white);
+            padding: 10px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        main {
+            display: flex;
+            height: calc(100vh - 72px);
+        }
+
+        .pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #2B2D31;
+        }
+
+        .pane-header {
+            background: var(--bg-bar);
+            padding: 12px 16px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 42px;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        /* EDITOR */
+        .editor-area {
+            background: transparent;
+            border: none;
+            width: 100%;
+            height: 100%;
+            color: var(--text-main);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            resize: none;
+            outline: none;
+        }
+
+        /* PREVIEW */
+        .preview { font-family: 'Slabo 27px', serif; padding: 32px 48px; }
+        .preview h1, .preview h2, .preview h3, .preview h4 { color: var(--white); margin-top: 0; }
+        .preview h2 { font-weight: 300; margin-top: 20px; }
+        .preview h6 { color: var(--accent); font-size: 14px; margin: 20px 0 10px 0; }
+        .preview p { line-height: 1.6; margin-bottom: 20px; }
+        
+        .preview blockquote {
+            background: var(--bg-bar);
+            border-left: 4px solid var(--accent);
+            padding: 24px;
+            margin: 24px 0;
+            border-radius: 4px;
+        }
+        .preview blockquote p { color: var(--white); font-weight: 700; margin: 0; }
+        .preview blockquote a { color: var(--white); text-decoration: underline; }
+
+        .preview code { background: var(--bg-bar); color: var(--white); padding: 2px 4px; font-family: 'Roboto Mono'; }
+        .preview pre { background: var(--bg-bar); padding: 24px; border-radius: 4px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <div class="menu-btn">☰</div>
+        <div class="logo">MARKDOWN</div>
+        <div class="file-info">
+            <span style="font-size: 18px; color: white;">📄</span>
+            <div class="file-details">
+                <span>Document Name</span>
+                <strong>welcome.md</strong>
+            </div>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="delete-icon">🗑</div>
+        <button class="save-btn">💾 Save Changes</button>
+    </div>
+</header>
+
+<main>
+    <div class="pane">
+        <div class="pane-header">Markdown</div>
+        <div class="content">
+<textarea class="editor-area"># Welcome to Markdown
+
+Markdown is a lightweight markup language that you can use to add formatting elements to plaintext text documents.
+
+## How to use this?
+
+1. Write markdown in the markdown editor window
+2. See the rendered markdown in the preview window
+
+### Features
+
+- Create headings, paragraphs, links, blockquotes, inline-code, code blocks, and lists
+- Name and save the document to access again later
+- Choose between Light or Dark mode depending on your preference
+
+> This is an example of a blockquote. If you would like to learn more about markdown syntax, you can visit this [markdown cheatsheet](https://www.markdownguide.org/cheat-sheet/).
+
+#### Headings
+To create a heading, add the hash sign (#) before the heading. The number of hash signs you use should correspond to the heading level...
+
+##### Lists
+You can see examples of ordered and unordered lists above.
+
+###### Code Blocks
+This markdown editor allows for inline-code snippets, like this: `&lt;p&gt;I'm inline&lt;/p&gt;`.</textarea>
+        </div>
+    </div>
+
+    <div class="pane">
+        <div class="pane-header">
+            Preview
+            <span style="font-size: 12px; cursor: pointer;">👁</span>
+        </div>
+        <div class="content preview">
+            <h1>Welcome to Markdown</h1>
+            <p>Markdown is a lightweight markup language that you can use to add formatting elements to plaintext text documents.</p>
+
+            <h2>How to use this?</h2>
+            <ol>
+                <li>Write markdown in the markdown editor window</li>
+                <li>See the rendered markdown in the preview window</li>
+            </ol>
+
+            <h3>Features</h3>
+            <ul>
+                <li>Create headings, paragraphs, links, blockquotes, inline-code, code blocks, and lists</li>
+            </ul>
+
+            <blockquote>
+                <p>This is an example of a blockquote. If you would like to learn more about markdown syntax, you can visit this <a href="#">markdown cheatsheet</a></p>
+            </blockquote>
+
+            <h4>Headings</h4>
+            <p>To create a heading, add the hash sign (#) before the heading. The number of hash signs you use should correspond to the heading level.</p>
+
+            <h4>Lists</h4>
+            <p>You can see examples of ordered and unordered lists above.</p>
+
+            <h6>Code Blocks</h6>
+            <p>This markdown editor allows for inline-code snippets, like this: <code>&lt;p&gt;I'm inline&lt;/p&gt;</code>.</p>
+
+            <pre><code>&lt;main&gt;
+  &lt;h1&gt;This is a larger code block&lt;/h1&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
